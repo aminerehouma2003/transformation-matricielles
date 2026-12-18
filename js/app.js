@@ -1,3 +1,4 @@
+// le menu est rempli à partir de cette liste
 const TRANSFORMATIONS = {
   echelleHorizontale: { nom: "Échelle horizontale", parametres: ["k"], matrice: echelleHorizontale },
   echelleVerticale: { nom: "Échelle verticale", parametres: ["k"], matrice: echelleVerticale },
@@ -82,6 +83,7 @@ function matriceEnHTML(M) {
   return "<table class='matrice'>" + lignes.join("") + "</table>";
 }
 
+// recalcule tout à partir des points de départ
 function afficher() {
   const M = composer(historique.map(etape => etape.matrice));
   const noms = historique.map((etape, i) => "T" + (i + 1)).reverse();

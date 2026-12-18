@@ -1,3 +1,4 @@
+// plus grande coordonnée + 20% pour que tout reste visible
 function calculerLimite(points) {
   const valeurs = points.flatMap(p => [Math.abs(p.x), Math.abs(p.y)]);
   return (Math.max(...valeurs) || 1) * 1.2;
@@ -13,6 +14,7 @@ function calculerPas(limite) {
 function versPixel(canvas, limite, x, y) {
   const centre = canvas.width / 2;
   const echelle = centre / limite;
+  // - y parce que l'axe y du canvas va vers le bas
   return [centre + x * echelle, centre - y * echelle];
 }
 

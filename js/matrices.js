@@ -1,3 +1,4 @@
+// matrices 3x3 (coordonnées homogènes) à cause de la translation
 function echelleHorizontale(k) {
   return [
     [k, 0, 0],
@@ -38,6 +39,7 @@ function symetrieOrdonnees() {
   ];
 }
 
+// rotations dans le sens antihoraire
 function rotation90() {
   return [
     [0, -1, 0],
@@ -78,6 +80,7 @@ function identite() {
   ];
 }
 
+// c[i][j] = somme des a[i][k] * b[k][j]
 function multiplierMatrices(A, B) {
   const C = [];
   for (let i = 0; i < A.length; i++) {
@@ -106,12 +109,14 @@ function multiplierMatriceVecteur(M, v) {
 function composer(matrices) {
   let M = identite();
   for (const T of matrices) {
+    // T à gauche car elle s'applique après les autres
     M = multiplierMatrices(T, M);
   }
   return M;
 }
 
 function transformerPoint(M, point) {
+  // on ajoute le 1 des coordonnées homogènes
   const [x, y] = multiplierMatriceVecteur(M, [point.x, point.y, 1]);
   return { x, y };
 }
