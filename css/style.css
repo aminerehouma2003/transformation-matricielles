@@ -1,0 +1,101 @@
+body {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  color: #1f2937;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 20px 0 8px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+textarea,
+select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px;
+  font-size: 1rem;
+}
+
+input {
+  width: 70px;
+  padding: 4px;
+  font-size: 1rem;
+}
+
+button {
+  margin: 0 4px 6px 0;
+  padding: 7px 12px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+canvas {
+  width: 100%;
+  max-width: 600px;
+  border: 1px solid #d1d5db;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+.erreur {
+  color: #b91c1c;
+}
+
+.original {
+  color: #6b7280;
+}
+
+.transforme {
+  color: #c2410c;
+  margin-left: 12px;
+}
+
+.matrice {
+  margin-top: 4px;
+  border-left: 2px solid;
+  border-right: 2px solid;
+  border-radius: 6px;
+}
+
+.matrice td {
+  padding: 1px 10px;
+  text-align: right;
+}
+
+.coordonnees {
+  border-collapse: collapse;
+}
+
+.coordonnees th,
+.coordonnees td {
+  border: 1px solid #d1d5db;
+  padding: 4px 12px;
+}

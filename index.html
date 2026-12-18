@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transformations matricielles en 2D</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/matrices.js" defer></script>
+  <script src="js/repere.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <h1>Transformations matricielles en 2D</h1>
+  <main>
+    <section>
+      <h2>1. Polygone</h2>
+      <label for="points">Un sommet par ligne : x y</label>
+      <textarea id="points" rows="6">2 1
+4 1
+2 3</textarea>
+      <p class="erreur" id="erreur-points"></p>
+
+      <h2>2. Transformation</h2>
+      <select id="transformation" aria-label="Transformation"></select>
+      <p>
+        <label id="bloc-k">k = <input type="number" id="k" value="2" step="any"></label>
+        <label id="bloc-a">a = <input type="number" id="a" value="3" step="any"></label>
+        <label id="bloc-b">b = <input type="number" id="b" value="-2" step="any"></label>
+      </p>
+      <button id="appliquer">Appliquer</button>
+      <button id="reinitialiser">Réinitialiser</button>
+      <p class="erreur" id="erreur-parametre"></p>
+
+      <h2>3. Exemples</h2>
+      <button data-exemple="triangle">Triangle, 3 transformations</button>
+      <button data-exemple="quadrilatere">Quadrilatère, 2 transformations</button>
+      <button data-exemple="rotationTranslation">Rotation puis translation</button>
+
+      <h2>4. Historique</h2>
+      <ul id="historique"></ul>
+    </section>
+
+    <section>
+      <canvas id="repere" width="600" height="600"></canvas>
+      <p><span class="original">■</span> original <span class="transforme">■</span> transformé</p>
+      <h2>Matrice composée</h2>
+      <p id="formule"></p>
+      <div id="matrice-composee"></div>
+      <h2>Coordonnées</h2>
+      <table class="coordonnees">
+        <thead><tr><th>Sommet</th><th>P</th><th>P' = M × P</th></tr></thead>
+        <tbody id="coordonnees"></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
